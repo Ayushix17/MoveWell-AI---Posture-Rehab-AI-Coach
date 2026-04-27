@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Posture & Rehab AI Coach
 
-## Getting Started
+A recruiter-friendly Next.js project that uses the webcam and MediaPipe Pose to track posture, guide rehab exercises, and correct movement in real time.
 
-First, run the development server:
+## What it does
+
+- Streams webcam video in the browser
+- Detects pose landmarks with MediaPipe Pose Landmarker
+- Draws a live skeleton overlay on top of the camera feed
+- Scores posture and rehab form with explainable rules
+- Supports multiple training modes:
+  - Desk posture
+  - Neck reset
+  - Shoulder rehab
+  - Squat rehab
+  - Bridge flow
+
+## Tech Stack
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS v4
+- MediaPipe Tasks Vision
+
+## Run It
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Check
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run lint
+```
 
-## Learn More
+## Deploy On Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Push the repo to GitHub.
+2. Import it into Vercel.
+3. Keep the default Next.js build settings.
+4. Add Clerk and Blob environment variables if you want cloud auth and persistent report sync.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Useful Vercel notes:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Webcam access works on `localhost` and HTTPS deployments.
+- Session history and reports persist in browser storage for the current browser profile.
+- The app fetches the MediaPipe pose model from hosted assets, so the first load needs network access.
+- Cloud sync uses Clerk for auth and Vercel Blob when `BLOB_READ_WRITE_TOKEN` is available.
+- If you skip the env vars, the app still works in guest mode with local browser storage.
 
-## Deploy on Vercel
+## Demo Video
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Download the generated demo video here: [`public/demo/posture-rehab-ai-coach-demo.mp4`](C:/Users/KIIT/Documents/Codex/2026-04-27/help-me-build-this-project-as/public/demo/posture-rehab-ai-coach-demo.mp4)
+- Rebuild it with:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run demo:video
+```
+
+## API And Persistence
+
+- `POST /api/reports` saves a session report to the local server store.
+- `GET /api/reports` lists saved reports.
+- `GET /api/reports/:id` loads a saved report for the share page.
+- Reports sync with a simple demo auth header, so the backend path is visible without extra setup.
+
+## Notes
+
+- The webcam demo runs client-side only.
+- Camera access requires a secure origin or localhost.
+- The model is loaded from MediaPipe's hosted assets, so the first run needs network access.
